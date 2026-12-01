@@ -21,6 +21,7 @@ if [ "$RUNNER_OS" == "Linux" ]; then
         gmsh libboost-all-dev \
         python3-numpy \
         python3-matplotlib \
+        python3-setuptools \
         python3-scipy \
         python3-mpi4py \
         python3-petsc4py-real
@@ -34,14 +35,13 @@ elif [ "$RUNNER_OS" == "macOS" ]; then
     petsc \
     gmsh \
     boost \
-    numpy \
-    matplotlib \
-    scipy \
-    mpi4py \
+    python-numpy \
+    python-matplotlib \
+    python-scipy \
+    python-mpi4py \
+    python-setuptools \
     pkg-config
 
     # Optional: useful when available, primarily for pvpython
     brew install --cask paraview || true
 fi
-
-python3 -m pip install setuptools
