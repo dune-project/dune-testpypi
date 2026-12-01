@@ -128,7 +128,7 @@ jobs:
           python-version: '3.13'
       - name: clone dune from ${{ env.DOWNLOAD }} using branch ${{ env.BRANCH }} and build python packages
         run: |
-          pip install scikit-build
+          pip install scikit-build requests
           ./clone-modules $BRANCH $FEMBRANCH "none" $DOWNLOAD
       - name: upload artifacts
         uses: actions/upload-artifact@v6
