@@ -40,7 +40,7 @@ clonemodule()
   m=$1 # module name
   p=$2 # path to module
   v=$3 # version tag to check if available on pypi
-  t=$4 # tag/branch to try to clone into - master used if not available
+  t=$4 # tag/branch to try to clone into - default branch, e.g., master/main used if not available
   echo "cloning called for module:$m path:$p version:$v tag:$t into $PWD"
   # test if package with this version is already uploaded to pypi
   # if it is no new package will be build and the pypi package is used
@@ -51,7 +51,7 @@ clonemodule()
       # first check if $t exists
       # Fail on a network/access error; don't mistake it for a missing branch.
       for attempt in 1 2 3 4; do
-          if remote_refs=$(git ls-remote --heads "$p"); then
+          if remote_refs=$(git ls-remote "$p"); then
               break
           fi
           if [ "$attempt" -eq 4 ]; then
@@ -62,14 +62,19 @@ clonemodule()
           echo "git ls-remote failed; retrying in ${delay}s (attempt $((attempt + 1))/4)..." >&2
           sleep "$delay"
       done
-      has_branch() {
+      has_ref() {
           printf '%s\n' "$remote_refs" |
-          awk -v ref="refs/heads/$1" '$2 == ref { found=1 } END { exit !found }'
+          awk -v ref="$1" '
+              $2 == "refs/heads/" ref || $2 == "refs/tags/" ref {
+                  found=1
+              }
+              END { exit !found }
+          '
       }
       # make multiple attemps incase restriction are applied on git server
       for attempt in 1 2 3 4; do
           rm -rf "$m"
-          if has_branch "$t"; then
+          if has_ref "$t"; then
               if git clone --depth 1 --single-branch --branch "$t" "$p" "$m"; then
                   break
               fi
@@ -87,13 +92,13 @@ clonemodule()
           sleep "$delay"
       done
       cd $m
-      if [ ! $? = 0 ]; then # the branch/tag didn't exist so use master - if no upload is to be done
+      if [ ! $? = 0 ]; then # the branch/tag didn't exist so use default - if no upload is to be done
           if [ ! "$upload" = "none" ] && [ ! "$upload" = "" ]; then
               echo "required branch $t not found in $m - this inconsistent state should not be uploaded."
               echo "Rerun test with 'upload=none'."
               exit 1
           fi
-          echo "using master since $t branch not found!"
+          echo "using default since $t branch not found!"
       fi
       git log | head
       package $base
