@@ -37,7 +37,7 @@ elif [ "$RUNNER_OS" == "macOS" ]; then
     boost \
     numpy \
     python-matplotlib \
-    python-scipy \
+    scipy \
     python-mpi4py \
     python-setuptools \
     pkg-config
