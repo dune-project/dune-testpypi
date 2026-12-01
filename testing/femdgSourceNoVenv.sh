@@ -41,9 +41,13 @@ if [ "$3" == "macOS" ]; then
     echo "Python-Requires not found in dune-fem/dune.module!"
     exit 1
   fi
+  # macos mpi4py wheels fail to detect correct mpi compiler so need
+  # compilation from source
+  MPICC="$(brew --prefix open-mpi)/bin/mpicc" \
+      pip install --no-binary=mpi4py mpi4py
 
   # dune-common dependencies
-  $PYTHON_INTERP -m pip install --user --break-system-packages -U $COMREQ mpi4py ninja
+  $PYTHON_INTERP -m pip install --user --break-system-packages -U $COMREQ ninja
   # dune-fem dependencies
   $PYTHON_INTERP -m pip install --user --break-system-packages -U $FEMREQ
 else

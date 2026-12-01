@@ -17,6 +17,8 @@ python3 -m venv dune-env
 pip install scikit-build requests
 
 if [ "$RUNNER_OS" == "macOS" ]; then
+    # macos mpi4py wheels fail to detect correct mpi compiler so need
+    # compilation from source
     MPICC="$(brew --prefix open-mpi)/bin/mpicc" \
       pip install --no-binary=mpi4py mpi4py
 else
