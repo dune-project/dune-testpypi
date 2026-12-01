@@ -98,7 +98,7 @@ jobs:
         shell: bash
         run: |
           files=$(find ./testing -name '*.sh' -print0 |
-            jq -R -s 'split("\u0000") | map(select(length > 0))')
+            jq -R -c -s 'split("\u0000") | map(select(length > 0))')
           echo "Discovered test scripts:"
           echo "$files" | jq -r '.[]'
           echo "files=$files" >> "$GITHUB_OUTPUT"        
