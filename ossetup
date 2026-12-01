@@ -35,7 +35,7 @@ elif [ "$RUNNER_OS" == "macOS" ]; then
     petsc \
     gmsh \
     boost \
-    python-numpy \
+    numpy \
     python-matplotlib \
     python-scipy \
     python-mpi4py \
@@ -44,4 +44,8 @@ elif [ "$RUNNER_OS" == "macOS" ]; then
 
     # Optional: useful when available, primarily for pvpython
     brew install --cask paraview || true
+
+    brew list --formula | grep -E '^(open-mpi|openmpi)$'
+    brew --prefix open-mpi
+    ls -l "$(brew --prefix open-mpi)/bin/mpicc"
 fi
