@@ -11,8 +11,37 @@ if [ "$RUNNER_OS" == "Linux" ]; then
   # sudo apt-spy2 fix --commit
   # after selecting a specific mirror, we need to run 'apt-get update'
   sudo apt-get update -o Acquire::Retries=3
-  sudo apt-get install libopenmpi-dev openmpi-bin libsuperlu-dev libsuitesparse-dev petsc-dev paraview python3-paraview gmsh libboost-all-dev python3-numpy python3-matplotlib python3-scipy python3-mpi4py python3-ufl python3-petsc4py-real
+  sudo apt-get install libopenmpi-dev \
+        openmpi-bin \
+        libsuperlu-dev \
+        libsuitesparse-dev \
+        petsc-dev \
+        paraview \
+        python3-paraview \
+        gmsh libboost-all-dev \
+        python3-numpy \
+        python3-matplotlib \
+        python3-scipy \
+        python3-mpi4py \
+        python3-petsc4py-real
 elif [ "$RUNNER_OS" == "macOS" ]; then
   brew update
-  brew install swig openmpi suite-sparse gmsh boost pkg-config || true
+  brew install \
+    swig \
+    openmpi \
+    superlu \
+    suite-sparse \
+    petsc \
+    gmsh \
+    boost \
+    numpy \
+    matplotlib \
+    scipy \
+    mpi4py \
+    pkg-config
+
+    # Optional: useful when available, primarily for pvpython
+    brew install --cask paraview || true
 fi
+
+python3 -m pip install setuptools

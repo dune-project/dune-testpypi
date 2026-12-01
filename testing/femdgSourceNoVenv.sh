@@ -29,6 +29,7 @@ cd ../repos
 # install missing python packages in users local environment
 # Note: wheel and setuptools may not be required
 # we only do this for Mac OS, ubuntu has the necessary packages installed
+# PS: this stopped being true in python 3.12 - ossetup now add setuptools explicitly
 if [ "$3" == "macOS" ]; then
   # extract fenics-ufl version from dune-fem/dune.module for consistency
   # FENICSUFL=`grep -o "fenics-ufl[==]*20[0-9]*.[0-9]*.[0-9]*" dune-fem/dune.module`
@@ -46,10 +47,6 @@ if [ "$3" == "macOS" ]; then
   # dune-fem dependencies
   $PYTHON_INTERP -m pip install --user --break-system-packages -U $FEMREQ
 else
-  # setuptools is not part of python 3.13 anymore apparently - it's mentioned
-  # in dune-common/dune.module as a requirement
-  pip install setuptools 
-
   # extract fenics-ufl version from dune-fem/dune.module for consistency
   FENICSUFL=`grep -o "fenics-ufl[==]*20[0-9]*.[0-9]*.[0-9]*" dune-fem/dune.module`
 

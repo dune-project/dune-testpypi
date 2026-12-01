@@ -173,10 +173,6 @@ jobs:
         with:
           name: packages
           path: dist
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
       - name: Install dependencies
         run: bash ./ossetup "$RUNNER_OS"
         shell: bash
