@@ -46,6 +46,10 @@ if [ "$3" == "macOS" ]; then
   # dune-fem dependencies
   $PYTHON_INTERP -m pip install --user --break-system-packages -U $FEMREQ
 else
+  # setuptools is not part of python 3.13 anymore apparently - it's mentioned
+  # in dune-common/dune.module as a requirement
+  pip install setuptools 
+
   # extract fenics-ufl version from dune-fem/dune.module for consistency
   FENICSUFL=`grep -o "fenics-ufl[==]*20[0-9]*.[0-9]*.[0-9]*" dune-fem/dune.module`
 
