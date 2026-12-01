@@ -14,7 +14,14 @@ export TMPDIR=/tmp
 # python3 -m venv --system-site-packages dune-env # this fails?
 python3 -m venv dune-env
 . dune-env/bin/activate
-pip install scikit-build requests mpi4py
+pip install scikit-build requests
+
+if [ "$RUNNER_OS" == "macOS" ]; then
+    MPICC="$(brew --prefix open-mpi)/bin/mpicc" \
+      pip install --no-binary=mpi4py mpi4py
+else
+    pip install mpi4py
+fi
 
 # this script is supposed to use petsc4py - let's make sure it can be
 # accessed from the site-packages

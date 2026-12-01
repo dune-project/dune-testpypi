@@ -29,7 +29,7 @@ elif [ "$RUNNER_OS" == "macOS" ]; then
   brew update
   brew install \
     swig \
-    openmpi \
+    open-mpi \
     superlu \
     suite-sparse \
     petsc \
