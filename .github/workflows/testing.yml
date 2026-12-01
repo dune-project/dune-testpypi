@@ -183,6 +183,10 @@ jobs:
       - name: Run test
         shell: bash
         run: |
+            # this fixes an issue with the get python setting these variable
+            # causing find_package to fail to find the venv python
+            unset Python3_ROOT_DIR
+            unset Python_ROOT_DIR
             export DUNEPY_DISABLE_PLOTTING=1
             export DUNE_LOG_LEVEL=$LOGLEVEL
             echo "Running: ${{ matrix.filepath }} $BRANCH $FEMBRANCH $RUNNER_OS $DOWNLOAD"

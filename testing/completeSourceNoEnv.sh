@@ -1,5 +1,6 @@
 # do not run on macOS
 if [ "$3" == "macOS" ]; then
+  echo "not testing this script on macOS"
   exit 0
 fi
 
