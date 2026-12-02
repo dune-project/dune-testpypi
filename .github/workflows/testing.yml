@@ -137,9 +137,9 @@ jobs:
           path: dist/
 
   # test packages
-  test:
+  test-linux:
     if: ${{ !contains(inputs.runTests, 'false') }}
-    name: run scripts
+    name: run scripts (Linux)
     needs: [build, getTests]
     strategy:
       fail-fast: false
@@ -147,11 +147,8 @@ jobs:
       # 1) macos does not install petsc4py
       matrix:
         filepath: ${{ fromJson(needs.getTests.outputs.files) }}
-        os:
-          - ubuntu-latest
-          - macos-latest
-    runs-on: ${{ matrix.os }}
-    steps:
+    runs-on: ubuntu-latest
+    steps: &test-steps
       - name: starting
         uses: actions/checkout@v6
       - name: environmentLog
@@ -194,3 +191,14 @@ jobs:
         # allow dumux and dunefunctions tests to fail without failing
         # the overall workflow when dispatched by another workflow
         continue-on-error: ${{ inputs.distinct_id != '' && contains(fromJSON('["./testing/dumux.sh", "./testing/dunefunctions.sh"]'), matrix.filepath) }}
+
+  test-macos:
+    if: ${{ github.event_name == 'schedule' && !contains(inputs.runTests, 'false') }}
+    name: run scripts (macOS)
+    needs: [build, getTests]
+    strategy:
+      fail-fast: false
+      matrix:
+        filepath: ${{ fromJson(needs.getTests.outputs.files) }}
+    runs-on: macos-latest
+    steps: *test-steps
