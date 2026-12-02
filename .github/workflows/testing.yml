@@ -193,13 +193,13 @@ jobs:
   # run all test also on macos but only on schedualed (nightly) and
   # manually started jobs (assuming tests have been activated)
   test-macos:
-  if: >-
-    ${{
-      (github.event_name == 'schedule' ||
-      github.event_name == 'workflow_dispatch') &&
-      inputs.distinct_id == '' &&
-      !contains(inputs.runTests, 'false')
-    }}  
+    if: >-
+      ${{
+        (github.event_name == 'schedule' ||
+        github.event_name == 'workflow_dispatch') &&
+        inputs.distinct_id == '' &&
+        !contains(inputs.runTests, 'false')
+      }}  
     name: run scripts (macOS)
     needs: [build, getTests]
     strategy:
