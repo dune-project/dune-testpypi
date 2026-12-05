@@ -115,7 +115,7 @@ cd $DUNE_PATH
 echo "*****************************************"
 echo "Running twophaseflow.py from fem-tutorial"
 echo "*****************************************\n"
-$PYTHON_INTERP -m dune.fem
+$PYTHON_INTERP -m dune.fem tutorial
 cd fem_tutorial
 
 #mpirun -np 2 --oversubscribe python3 laplace-adaptive.py

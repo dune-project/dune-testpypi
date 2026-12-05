@@ -43,7 +43,7 @@ unset CMAKE_FLAGS
 # add dune-fem and test
 cp -r ../repos/dune-fem .
 dunecontrol --only=dune-fem all
-python -m dune.fem
+python -m dune.fem tutorial
 cd fem_tutorial
 pip list
 /usr/bin/time python concepts.py &

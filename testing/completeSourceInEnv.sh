@@ -33,7 +33,7 @@ cd -
 
 # and run a test to see if the additional modules are correctly
 # handled in dune-py:
-python -m dune.fem
+python -m dune.fem tutorial
 cd fem_tutorial
 python -u backuprestore.py
 #python chemical.py      # <-- gives a segfault

@@ -20,7 +20,7 @@ cd ../repos
 dune-common/bin/dunecontrol --module=dune.fem all
 cd -
 
-$runDune python3 -m dune.fem
+$runDune python3 -m dune.fem tutorial
 cd fem_tutorial
 $runDune python3 solversInternal.py
 $runDune python3 solversExternal.py

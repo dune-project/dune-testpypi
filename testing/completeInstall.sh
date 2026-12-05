@@ -18,7 +18,7 @@ python example.py
 cd ..
 
 pip install --find-links file://$PWD/../dist dune.vem
-python -m dune.fem
+python -m dune.fem tutorial
 cd fem_tutorial
 python laplace-adaptive.py
 python vemdemo.py
